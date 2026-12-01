@@ -98,7 +98,7 @@ export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 
 # pnpm
-export PNPM_HOME="/home/lain/.local/share/pnpm"
+export PNPM_HOME="$HOME/.local/share/pnpm"
 case ":$PATH:" in
   *":$PNPM_HOME:"*) ;;
   *) export PATH="$PNPM_HOME:$PATH" ;;
@@ -134,7 +134,6 @@ alias nf='clear && neofetch'
 
 alias cat='bat'
 
-alias r="R_AUTO_START=true nvim"
 
 # Git aliases
 alias gcm="git commit -m"
@@ -148,7 +147,7 @@ alias switch="git switch"
 alias switchc="git switch -c"
 
 # bun completions
-[ -s "/home/lain/.bun/_bun" ] && source "/home/lain/.bun/_bun"
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
 
 ##############################
@@ -176,4 +175,4 @@ export EDITOR=nvim
 export VISUAL=nvim
 export PYENV_ROOT="$HOME/.pyenv"
 export PATH="$PYENV_ROOT/shims:$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init -)"
+command -v pyenv >/dev/null && eval "$(pyenv init -)"
