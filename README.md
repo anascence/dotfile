@@ -10,6 +10,7 @@ home directory, and `stow <package>` symlinks its files into `~`.
 | `tmux`      | `~/.tmux.conf`                | tmux + TPM, catppuccin theme                 |
 | `nvim`      | `~/.config/nvim/`             | Neovim (lazy.nvim, LSP, treesitter, …)       |
 | `fastfetch` | `~/.config/fastfetch/config.jsonc` | fastfetch system info                   |
+| `kitty`     | `~/.config/kitty/kitty.conf`, `~/.local/share/applications/kitty.desktop` | kitty terminal: no title bar, launcher starts fullscreen |
 
 ---
 
@@ -26,7 +27,7 @@ cd ~/dotfile
 
 # 3. Preview, then stow the packages you want
 stow -nv zsh tmux nvim         # dry run: shows what would be linked
-stow zsh tmux nvim fastfetch
+stow zsh tmux nvim kitty fastfetch
 ```
 
 > [!IMPORTANT]
@@ -90,9 +91,11 @@ nvim
     ├── typescript (npm -g) .............. typescript-tools.nvim
     └── Windsurf/Codeium account ......... AI completion (run :Codeium Auth)
 
-terminal (not managed by this repo)
-├── kitty ................................ supports the kitty image protocol fastfetch uses
-└── JetBrainsMono Nerd Font .............. icons in zsh, tmux and nvim
+kitty
+├── kitty ................................ also provides the image protocol fastfetch uses
+├── JetBrainsMono Nerd Font .............. icons in zsh, tmux and nvim
+└── note ................................. fullscreen comes from the app launcher (.desktop);
+                                           running plain `kitty` from a shell opens a normal window
 
 fastfetch
 ├── fastfetch
