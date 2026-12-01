@@ -24,7 +24,6 @@ return {
 			formatters_by_ft = {
 				bash = { "shfmt" },
 				sh = { "shfmt" },
-				fish = { "fish_indent" },
 				lua = { "stylua" },
 				go = { "goimports", "gofumpt", "goimports-reviser" },
 				javascript = { "prettierd", "prettier" },
@@ -43,7 +42,6 @@ return {
 				["markdown.mdx"] = { "prettierd", "prettier" },
 				graphql = { "prettierd", "prettier" },
 				handlebars = { "prettierd", "prettier" },
-				java = { "google-java-format" },
 			},
 			format_on_save = {
 				lsp_fallback = true,

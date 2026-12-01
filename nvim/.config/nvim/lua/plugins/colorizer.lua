@@ -1,11 +1,8 @@
+-- Highlight color codes (#rrggbb, rgb(), hsl()) with their actual color
 return {
-	"norcalli/nvim-colorizer.lua",
-	event = "BufRead",
-	config = function()
-		require("colorizer").setup({
-			"css",
-			"javascript",
-		})
-		COLORIZER_SETUP_HOOK()
-	end,
+	"catgoose/nvim-colorizer.lua",
+	event = "BufReadPre",
+	opts = {
+		filetypes = { "css", "scss", "javascript", "typescript", "javascriptreact", "typescriptreact", "html" },
+	},
 }

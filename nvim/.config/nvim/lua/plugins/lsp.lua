@@ -6,13 +6,11 @@ return {
 		ft = "lua",
 		opts = {
 			library = {
-				-- Load luvit types when the `vim.uv` word is found
-				{ path = "luvit-meta/library", words = { "vim%.uv" } },
+				-- Load luv types when the `vim.uv` word is found
+				{ path = "${3rd}/luv/library", words = { "vim%.uv" } },
 			},
 		},
 	},
-
-	{ "Bilal2453/luvit-meta", lazy = true },
 
 	{
 		-- LSP Configuration
@@ -54,7 +52,7 @@ return {
 					map("D", vim.diagnostic.open_float, "[D]iagnostic")
 
 					local client = vim.lsp.get_client_by_id(event.data.client_id)
-					if client and client.supports_method(vim.lsp.protocol.Methods.textDocument_documentHighlight) then
+					if client and client:supports_method(vim.lsp.protocol.Methods.textDocument_documentHighlight) then
 						local highlight_augroup =
 							vim.api.nvim_create_augroup("kickstart-lsp-highlight", { clear = false })
 						vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
@@ -78,7 +76,7 @@ return {
 						})
 					end
 
-					if client and client.supports_method(vim.lsp.protocol.Methods.textDocument_inlayHint) then
+					if client and client:supports_method(vim.lsp.protocol.Methods.textDocument_inlayHint) then
 						map("<leader>th", function()
 							vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = event.buf }))
 						end, "[T]oggle Inlay [H]ints")
@@ -95,6 +93,8 @@ return {
 				gopls = {},
 				pyright = {},
 				rust_analyzer = {},
+				html = {},
+				bashls = {},
 				-- ... etc. See `:help lspconfig-all` for a list of all the pre-configured LSPs
 
 				lua_ls = {
@@ -112,47 +112,29 @@ return {
 				},
 			}
 
-			-- 'Mason' --
-			require("mason").setup()
-
-			local ensure_installed = vim.tbl_keys(servers or {})
+			-- Mason: auto-install the LSPs above + the formatters conform.nvim uses
+			local ensure_installed = vim.tbl_keys(servers)
 			vim.list_extend(ensure_installed, {
-				-- Mason auto install
-
-				-- NOTE: LSPs
-				"gopls",
-				"pyright",
-				"clangd",
-				"lua_ls",
-				"rust_analyzer",
-				"html-lsp",
-				"bashls",
-
-				-- NOTE: Formatters
 				"stylua",
 				"shfmt",
 				"goimports",
 				"gofumpt",
 				"goimports-reviser",
 				"prettierd",
-				"google-java-format",
-
-				-- NOTE: Linters
-				"eslint_d",
-				"checkstyle",
-				"markdownlint",
 			})
-
 			require("mason-tool-installer").setup({ ensure_installed = ensure_installed })
 
+			-- Native LSP config (Neovim 0.11+). mason-lspconfig v2 then
+			-- calls vim.lsp.enable() for every installed server.
+			vim.lsp.config("*", { capabilities = capabilities })
+			for name, config in pairs(servers) do
+				if next(config) ~= nil then
+					vim.lsp.config(name, config)
+				end
+			end
 			require("mason-lspconfig").setup({
-				handlers = {
-					function(server_name)
-						local server = servers[server_name] or {}
-						server.capabilities = vim.tbl_deep_extend("force", {}, capabilities, server.capabilities or {})
-						require("lspconfig")[server_name].setup(server)
-					end,
-				},
+				-- stylua is a formatter (run by conform), not an LSP
+				automatic_enable = { exclude = { "stylua" } },
 			})
 		end,
 	},

@@ -16,8 +16,6 @@ return {
 				"vim",
 				"vimdoc",
 				"hyprlang",
-				"r",
-				"rnoweb",
 				"yaml",
 				"csv",
 			},

@@ -50,8 +50,6 @@ return {
 					},
 
 					neotree = true,
-					dap = true,
-					dap_ui = true,
 
 					-- NOTE: Theme for nvim-lspconfig
 					native_lsp = {
